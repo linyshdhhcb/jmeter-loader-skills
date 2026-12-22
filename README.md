@@ -9,7 +9,9 @@ JMeter 压测自动化工具集，提供从测试计划生成到性能优化建�
 - **结果解析分析**：支持 CSV/XML 格式 JTL 文件解析，生成多维度性能报告
 - **优化建议生成**：基于性能指标自动评估系统瓶颈并提供优化建议
 - **模板化设计**：内置 7 种场景模板，覆盖单接口、多接口、阶梯加压、数据库、业务流程等场景
-- **完整参考文档**：8 份参考文档，涵盖组件参考、函数参考、最佳实践、分布式测试、属性配置等
+- **完整参考文档**：9 份参考文档，涵盖组件参考、函数参考、最佳实践、分布式测试、属性配置等
+
+[官方教程实践指南](references/official_tutorials.md)覆盖分布式测试、HTTP(S) 录制与关联、JUnit、访问日志回放和插件开发，并列出不同协议的验证要点。
 
 ## 目录结构
 
@@ -33,6 +35,7 @@ jmeter-loader-skills/
 │   ├── dashboard_report.md     # HTML 仪表板报告生成、JTL 格式
 │   ├── properties_reference.md # 性能测试关键属性参考（20 大类）
 │   ├── jmx_structure.md        # JMX XML 结构参考（16 节，45+ 组件片段）
+│   ├── official_tutorials.md   # 五篇官方教程实践与协议选型
 │   └── sampler_types.md        # Sampler 类型配置说明
 ├── scripts/                  # 核心脚本
 │   ├── generate_jmx.py       # JMX 生成脚本（模板 + 动态组装）

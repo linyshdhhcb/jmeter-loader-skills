@@ -1,6 +1,6 @@
 ---
 name: "jmeter-loader-skills"
-description: "Automates JMeter load testing: JMX generation (template + dynamic build), test execution, result parsing, and optimization. Invoke when user needs JMeter/performance/load testing."
+description: "Automates JMeter load testing: JMX generation (template + dynamic build), test execution, result parsing, and optimization. Invoke when user needs JMeter/performance/load testing, HTTP(S) recording and correlation, distributed runs, JUnit sampling, access log replay, or JMeter plugin development."
 ---
 
 # JMeter 压测自动化技能
@@ -10,6 +10,15 @@ description: "Automates JMeter load testing: JMX generation (template + dynamic 
 ## 技能概述
 
 本技能提供企业级 JMeter 压测全流程自动化能力，实现从测试计划生成到性能优化建议的完整闭环。基于 Apache JMeter 官方文档（5.x）构建，涵盖 129 个组件、49 个内置函数、分布式测试、HTML 报告生成等完整知识体系。
+
+## 按任务选择工作流
+
+先确定用户需要生成计划、调试、执行还是解释结果。只要求生成或检查时，不向目标发请求。执行前确认授权目标、负载上限、停止条件和数据清理方式。GUI 的 Validate 也会发送请求。
+
+- 需要复现浏览器流程、处理动态令牌或排查 401，读[录制与关联](references/official_tutorials.md#record)。要回放已有访问日志，先做[日志适用性检查](references/official_tutorials.md#logs)。
+- 需要多机执行，先按[分布式验收步骤](references/official_tutorials.md#distributed)核算总负载。需要测试 Java 方法或开发扩展，分别读 [JUnit](references/official_tutorials.md#junit) 或[插件开发](references/official_tutorials.md#plugin)。
+- 选择 JDBC、FTP、LDAP、SOAP、JMS 等协议时，查[协议建模表](references/official_tutorials.md#protocols)。区分 JMeter 自身支持的组件与脚本可生成的组件，未暴露的选项使用 GUI 或手工 JMX，并说明依赖。
+- 交付时分开报告 XML 解析、目标版本加载、单用户业务验证和正式压测结果。未做的步骤明确标注。全局 `--assertion` 只用于所有请求都满足的条件，按接口变化的预期放到各自采样器下。
 
 ## 触发条件
 
@@ -29,6 +38,7 @@ description: "Automates JMeter load testing: JMX generation (template + dynamic 
 
 | 文档                                   | 说明                         |
 | ------------------------------------ | -------------------------- |
+| [官方教程实践指南](references/official_tutorials.md) | 五篇教程、协议选型和验收步骤 |
 | `references/component_reference.md`  | JMeter 全部 129 个组件参考（9 大类）  |
 | `references/functions_reference.md`  | JMeter 全部 49 个内置函数参考（8 大类） |
 | `references/best_practices.md`       | 最佳实践、测试计划结构、术语表            |
@@ -601,7 +611,8 @@ aggregate_rpt_pct3=99
 
 ### JTL 必需字段
 
-为生成完整报告，CSV 文件必须包含：
+以下是 JMeter 保存结果的配置项，不能直接当作 CSV 列名。检查实际表头时，常见对应关系有 time → elapsed、successful → success、thread_counts → grpThreads 和 allThreads。时间戳默认采用毫秒格式。
+
 bytes, label, latency, response\_code, response\_message, successful, thread\_counts, thread\_name, time, connect\_time, assertion\_results\_failure\_message, timestamp\_format=ms
 
 ## 安全注意事项

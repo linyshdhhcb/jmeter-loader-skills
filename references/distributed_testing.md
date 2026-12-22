@@ -185,9 +185,11 @@ SERVER_PORT=1664 jmeter-server
 
 ## 八、网络提示
 
+先按[单节点验收流程](official_tutorials.md#distributed)排查。注册成功只说明注册端口可用，还需检查以下连接。
+
 - JMeter/RMI 需要客户端到服务器的连接（默认端口 `1099`）
 - 还需要反向连接（从服务器返回样本结果到客户端），使用高端口
-- `client.rmi.localport` 属性控制客户端端口
+- 执行机的引擎端口可通过 `server.rmi.localport` 固定。控制机的 `client.rmi.localport` 非零时作为回连端口基值，最多使用从该值开始的三个端口。例如基值 50000 时检查 50000–50002。
 - 防火墙需允许这些连接通过
 - 支持 SSH 隧道：通过 `java.rmi.server.hostname` 参数允许使用回环接口
 
