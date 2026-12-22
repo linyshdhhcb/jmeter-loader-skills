@@ -349,12 +349,10 @@ class JMXComponentBuilder:
         el.set("testclass", "ResponseAssertion")
         el.set("testname", name)
         el.set("enabled", "true")
-        coll = JMXComponentBuilder._collection_prop("Asserter.testStrings")
-        for p in patterns:
-            s = JMXComponentBuilder._element_prop("", "string")
-            s.append(JMXComponentBuilder._string_prop("Argument.value", p))
-            s.append(JMXComponentBuilder._string_prop("Argument.metadata", "="))
-            coll.append(s)
+        # JMeter uses this historical spelling in ResponseAssertion.TEST_STRINGS.
+        coll = JMXComponentBuilder._collection_prop("Asserion.test_strings")
+        for index, pattern in enumerate(patterns):
+            coll.append(JMXComponentBuilder._string_prop(str(index), pattern))
         el.append(coll)
         el.append(JMXComponentBuilder._string_prop("Assertion.custom_message", custom_message))
         el.append(JMXComponentBuilder._string_prop("Assertion.test_field", test_field))

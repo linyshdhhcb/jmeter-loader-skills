@@ -135,15 +135,9 @@
           </JSONPostProcessor>
           <hashTree/>
           <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="RA_Login_Success" enabled="true">
-            <collectionProp name="Asserter.testStrings">
-              <elementProp name="" elementType="string">
-                <stringProp name="Argument.value">200</stringProp>
-                <stringProp name="Argument.metadata">=</stringProp>
-              </elementProp>
-              <elementProp name="" elementType="string">
-                <stringProp name="Argument.value">token</stringProp>
-                <stringProp name="Argument.metadata">=</stringProp>
-              </elementProp>
+            <collectionProp name="Asserion.test_strings">
+              <stringProp name="0">200</stringProp>
+              <stringProp name="1">token</stringProp>
             </collectionProp>
             <stringProp name="Assertion.custom_message"></stringProp>
             <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>

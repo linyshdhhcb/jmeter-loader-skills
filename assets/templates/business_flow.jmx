@@ -128,11 +128,8 @@
             </JSONPostProcessor>
             <hashTree/>
             <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="RA_Login_StatusCode" enabled="true">
-              <collectionProp name="Asserter.testStrings">
-                <elementProp name="" elementType="string">
-                  <stringProp name="Argument.value">200</stringProp>
-                  <stringProp name="Argument.metadata">=</stringProp>
-                </elementProp>
+              <collectionProp name="Asserion.test_strings">
+                <stringProp name="0">200</stringProp>
               </collectionProp>
               <stringProp name="Assertion.custom_message">登录失败 - 状态码不是200</stringProp>
               <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
@@ -179,11 +176,8 @@
             </JSONPostProcessor>
             <hashTree/>
             <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="RA_Products_StatusCode" enabled="true">
-              <collectionProp name="Asserter.testStrings">
-                <elementProp name="" elementType="string">
-                  <stringProp name="Argument.value">200</stringProp>
-                  <stringProp name="Argument.metadata">=</stringProp>
-                </elementProp>
+              <collectionProp name="Asserion.test_strings">
+                <stringProp name="0">200</stringProp>
               </collectionProp>
               <stringProp name="Assertion.custom_message">获取商品列表失败 - 状态码不是200</stringProp>
               <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
@@ -242,11 +236,8 @@
             </HeaderManager>
             <hashTree/>
             <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="RA_Cart_StatusCode" enabled="true">
-              <collectionProp name="Asserter.testStrings">
-                <elementProp name="" elementType="string">
-                  <stringProp name="Argument.value">200</stringProp>
-                  <stringProp name="Argument.metadata">=</stringProp>
-                </elementProp>
+              <collectionProp name="Asserion.test_strings">
+                <stringProp name="0">200</stringProp>
               </collectionProp>
               <stringProp name="Assertion.custom_message">加入购物车失败 - 状态码不是200</stringProp>
               <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
@@ -305,11 +296,8 @@
             </HeaderManager>
             <hashTree/>
             <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="RA_Order_StatusCode" enabled="true">
-              <collectionProp name="Asserter.testStrings">
-                <elementProp name="" elementType="string">
-                  <stringProp name="Argument.value">200</stringProp>
-                  <stringProp name="Argument.metadata">=</stringProp>
-                </elementProp>
+              <collectionProp name="Asserion.test_strings">
+                <stringProp name="0">200</stringProp>
               </collectionProp>
               <stringProp name="Assertion.custom_message">创建订单失败 - 状态码不是200</stringProp>
               <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
@@ -368,11 +356,8 @@
             </HeaderManager>
             <hashTree/>
             <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="RA_Payment_StatusCode" enabled="true">
-              <collectionProp name="Asserter.testStrings">
-                <elementProp name="" elementType="string">
-                  <stringProp name="Argument.value">200</stringProp>
-                  <stringProp name="Argument.metadata">=</stringProp>
-                </elementProp>
+              <collectionProp name="Asserion.test_strings">
+                <stringProp name="0">200</stringProp>
               </collectionProp>
               <stringProp name="Assertion.custom_message">支付请求失败 - 状态码不是200</stringProp>
               <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>

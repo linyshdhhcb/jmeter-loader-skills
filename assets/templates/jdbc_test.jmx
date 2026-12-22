@@ -75,11 +75,8 @@
         </JDBCSampler>
         <hashTree>
           <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="RA_Select_Success" enabled="true">
-            <collectionProp name="Asserter.testStrings">
-              <elementProp name="" elementType="string">
-                <stringProp name="Argument.value">200</stringProp>
-                <stringProp name="Argument.metadata">=</stringProp>
-              </elementProp>
+            <collectionProp name="Asserion.test_strings">
+              <stringProp name="0">200</stringProp>
             </collectionProp>
             <stringProp name="Assertion.custom_message">JDBC查询执行失败</stringProp>
             <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
@@ -99,11 +96,8 @@
         </JDBCSampler>
         <hashTree>
           <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="RA_Insert_Success" enabled="true">
-            <collectionProp name="Asserter.testStrings">
-              <elementProp name="" elementType="string">
-                <stringProp name="Argument.value">200</stringProp>
-                <stringProp name="Argument.metadata">=</stringProp>
-              </elementProp>
+            <collectionProp name="Asserion.test_strings">
+              <stringProp name="0">200</stringProp>
             </collectionProp>
             <stringProp name="Assertion.custom_message">JDBC插入执行失败</stringProp>
             <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
@@ -123,11 +117,8 @@
         </JDBCSampler>
         <hashTree>
           <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="RA_Update_Success" enabled="true">
-            <collectionProp name="Asserter.testStrings">
-              <elementProp name="" elementType="string">
-                <stringProp name="Argument.value">200</stringProp>
-                <stringProp name="Argument.metadata">=</stringProp>
-              </elementProp>
+            <collectionProp name="Asserion.test_strings">
+              <stringProp name="0">200</stringProp>
             </collectionProp>
             <stringProp name="Assertion.custom_message">JDBC更新执行失败</stringProp>
             <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>

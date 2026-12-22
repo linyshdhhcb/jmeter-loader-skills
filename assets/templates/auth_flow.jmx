@@ -148,11 +148,8 @@
               </JSONPostProcessor>
               <hashTree/>
               <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="RA_Login_StatusCode" enabled="true">
-                <collectionProp name="Asserter.testStrings">
-                  <elementProp name="" elementType="string">
-                    <stringProp name="Argument.value">200</stringProp>
-                    <stringProp name="Argument.metadata">=</stringProp>
-                  </elementProp>
+                <collectionProp name="Asserion.test_strings">
+                  <stringProp name="0">200</stringProp>
                 </collectionProp>
                 <stringProp name="Assertion.custom_message">登录失败 - 状态码不是200</stringProp>
                 <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
@@ -161,11 +158,8 @@
               </ResponseAssertion>
               <hashTree/>
               <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="RA_Has_Token" enabled="true">
-                <collectionProp name="Asserter.testStrings">
-                  <elementProp name="" elementType="string">
-                    <stringProp name="Argument.value">accessToken</stringProp>
-                    <stringProp name="Argument.metadata">=</stringProp>
-                  </elementProp>
+                <collectionProp name="Asserion.test_strings">
+                  <stringProp name="0">accessToken</stringProp>
                 </collectionProp>
                 <stringProp name="Assertion.custom_message">登录响应中未找到Token</stringProp>
                 <stringProp name="Assertion.test_field">Assertion.response_data</stringProp>
@@ -328,11 +322,8 @@ SampleResult.setResponseData("Token刷新失败，重置登录状态", "UTF-8");
               </HeaderManager>
               <hashTree/>
               <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="RA_Business_StatusCode" enabled="true">
-                <collectionProp name="Asserter.testStrings">
-                  <elementProp name="" elementType="string">
-                    <stringProp name="Argument.value">200</stringProp>
-                    <stringProp name="Argument.metadata">=</stringProp>
-                  </elementProp>
+                <collectionProp name="Asserion.test_strings">
+                  <stringProp name="0">200</stringProp>
                 </collectionProp>
                 <stringProp name="Assertion.custom_message">业务请求失败</stringProp>
                 <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
@@ -341,15 +332,9 @@ SampleResult.setResponseData("Token刷新失败，重置登录状态", "UTF-8");
               </ResponseAssertion>
               <hashTree/>
               <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="RA_Token_Expired" enabled="true">
-                <collectionProp name="Asserter.testStrings">
-                  <elementProp name="" elementType="string">
-                    <stringProp name="Argument.value">401</stringProp>
-                    <stringProp name="Argument.metadata">=</stringProp>
-                  </elementProp>
-                  <elementProp name="" elementType="string">
-                    <stringProp name="Argument.value">token</stringProp>
-                    <stringProp name="Argument.metadata">=</stringProp>
-                  </elementProp>
+                <collectionProp name="Asserion.test_strings">
+                  <stringProp name="0">401</stringProp>
+                  <stringProp name="1">token</stringProp>
                 </collectionProp>
                 <stringProp name="Assertion.custom_message">检测到Token过期</stringProp>
                 <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>

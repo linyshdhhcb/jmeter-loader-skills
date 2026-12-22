@@ -272,11 +272,8 @@ JMX 文件的基本结构如下：
 
 ```xml
 <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="响应断言" enabled="true">
-  <collectionProp name="Asserter.testStrings">
-    <elementProp name="" elementType="string">
-      <stringProp name="Argument.value">200</stringProp>
-      <stringProp name="Argument.metadata">=</stringProp>
-    </elementProp>
+  <collectionProp name="Asserion.test_strings">
+    <stringProp name="0">200</stringProp>
   </collectionProp>
   <stringProp name="Assertion.custom_message"></stringProp>
   <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>

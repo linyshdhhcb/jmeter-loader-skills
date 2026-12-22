@@ -160,11 +160,8 @@
         </HTTPSamplerProxy>
         <hashTree>
           <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="RA_Stage1_StatusCode" enabled="true">
-            <collectionProp name="Asserter.testStrings">
-              <elementProp name="" elementType="string">
-                <stringProp name="Argument.value">200</stringProp>
-                <stringProp name="Argument.metadata">=</stringProp>
-              </elementProp>
+            <collectionProp name="Asserion.test_strings">
+              <stringProp name="0">200</stringProp>
             </collectionProp>
             <stringProp name="Assertion.custom_message">阶段1 - 请求状态码不是200</stringProp>
             <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
@@ -245,11 +242,8 @@
         </HTTPSamplerProxy>
         <hashTree>
           <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="RA_Stage2_StatusCode" enabled="true">
-            <collectionProp name="Asserter.testStrings">
-              <elementProp name="" elementType="string">
-                <stringProp name="Argument.value">200</stringProp>
-                <stringProp name="Argument.metadata">=</stringProp>
-              </elementProp>
+            <collectionProp name="Asserion.test_strings">
+              <stringProp name="0">200</stringProp>
             </collectionProp>
             <stringProp name="Assertion.custom_message">阶段2 - 请求状态码不是200</stringProp>
             <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
@@ -330,11 +324,8 @@
         </HTTPSamplerProxy>
         <hashTree>
           <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="RA_Stage3_StatusCode" enabled="true">
-            <collectionProp name="Asserter.testStrings">
-              <elementProp name="" elementType="string">
-                <stringProp name="Argument.value">200</stringProp>
-                <stringProp name="Argument.metadata">=</stringProp>
-              </elementProp>
+            <collectionProp name="Asserion.test_strings">
+              <stringProp name="0">200</stringProp>
             </collectionProp>
             <stringProp name="Assertion.custom_message">阶段3 - 请求状态码不是200</stringProp>
             <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
