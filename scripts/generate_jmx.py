@@ -337,6 +337,24 @@ class JMXComponentBuilder:
         return el
 
     @staticmethod
+    def build_assertion(**options) -> ET.Element:
+        kind = options.pop("type", "response")
+        if kind == "response":
+            if "field" in options:
+                field = options.pop("field")
+                options["test_field"] = "Assertion.response_code" if field == "code" else field
+            if "pattern" in options:
+                options["patterns"] = options.pop("pattern")
+            if isinstance(options.get("patterns"), str):
+                options["patterns"] = [options["patterns"]]
+            return JMXComponentBuilder.build_response_assertion(**options)
+        if kind == "duration":
+            return JMXComponentBuilder.build_duration_assertion(**options)
+        if kind == "json":
+            return JMXComponentBuilder.build_json_assertion(**options)
+        raise ValueError(f"Unsupported assertion type: {kind}")
+
+    @staticmethod
     def build_response_assertion(name: str = "Response Assertion",
                                  test_field: str = "Assertion.response_code",
                                  test_type: int = 16,
@@ -722,13 +740,7 @@ class JMXDynamicBuilder:
                 sampler_hash.append(ET.Element("hashTree"))
         if assertions:
             for a in assertions:
-                a_type = a.pop("type", "response")
-                if a_type == "response":
-                    sampler_hash.append(self.cb.build_response_assertion(**a))
-                elif a_type == "duration":
-                    sampler_hash.append(self.cb.build_duration_assertion(**a))
-                elif a_type == "json":
-                    sampler_hash.append(self.cb.build_json_assertion(**a))
+                sampler_hash.append(self.cb.build_assertion(**a))
                 sampler_hash.append(ET.Element("hashTree"))
         if headers:
             sampler_hash.append(self.cb.build_header_manager(headers=headers))
@@ -999,17 +1011,12 @@ class JMXGenerator:
                     headers=s_headers,
                     **s
                 )
-        elif assertions:
-            for a in assertions:
-                a_type = a.pop("type", "response")
-                if a_type == "response":
-                    builder._get_current_tg_hash().append(
-                        JMXComponentBuilder.build_response_assertion(**a))
-                    builder._get_current_tg_hash().append(ET.Element("hashTree"))
-                elif a_type == "duration":
-                    builder._get_current_tg_hash().append(
-                        JMXComponentBuilder.build_duration_assertion(**a))
-                    builder._get_current_tg_hash().append(ET.Element("hashTree"))
+
+        if assertions:
+            group = builder._get_current_tg_hash()
+            for assertion in assertions:
+                group.append(JMXComponentBuilder.build_assertion(**assertion))
+                group.append(ET.Element("hashTree"))
 
         if listeners is None:
             listeners = [{}]
